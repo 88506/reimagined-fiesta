@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东财经大学新生指南 - 选课系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 统一导航栏样式 */
+        header {
+            background: linear-gradient(135deg, #1e5799, #207cca);
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            background: white;
+            color: #1e5799;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        nav li {
+            margin: 5px 0;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: block;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* 页面内容样式 */
+        .page-header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: #1e5799;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #1e5799;
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e5799;
+            position: relative;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #1e5799;
+        }
+        
+        .content-card h3 {
+            color: #1e5799;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-card h3 i {
+            color: #ff9800;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .info-item {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #207cca;
+        }
+        
+        .info-item h4 {
+            color: #1e5799;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+        }
+        
+        .step-list li:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #1e5799;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background: #1e5799;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f0f7ff;
+        }
+        
+        .tip-box {
+            background: #e1f5e8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav a {
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 统一导航栏 -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">广东财经大学</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="page1.html">入学指南</a></li>
+                    <li><a href="page2.html">宿舍生活</a></li>
+                    <li><a href="page3.html" class="active">选课系统</a></li>
+                    <li><a href="page4.html">专业学习</a></li>
+                    <li><a href="page5.html">考试信息</a></li>
+                    <li><a href="page6.html">奖助学金</a></li>
+                    <li><a href="page7.html">校园服务</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page3: 选课系统 -->
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-book"></i> 选课系统指南</h1>
+            <p>全面了解广东财经大学选课流程、时间安排和抢课技巧</p>
+        </div>
+        
+        <div class="content-card">
+            <h3><i class="fas fa-calendar-alt"></i> 选课时间安排</h3>
+            <p>广东财经大学选课分为三轮进行，具体时间安排如下：</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>选课阶段</th>
+                            <th>时间安排</th>
+                            <th>注意事项</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>第一轮（预选）</td>
+                            <td>开学前一周</td>
+                            <td>可自由选课，系统不设人数限制</td>
+                        </tr>
+                        <tr>
+                            <td>第二轮（正选）</td>
+                            <td>开学后第1-2周</td>
+                            <td>先到先得，热门课程需尽快选择</td>
+                        </tr>
+                        <tr>
+                            <td>第三轮（补退选）</td>
+                            <td>开学后第3-4周</td>
+                            <td>可退课或补选，部分课程需任课老师同意</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tip-box">
+                <h4><i class="fas fa-lightbulb"></i> 重要提示</h4>
+                <p>每日选课时间：8:00-22:00（系统高峰期可能出现卡顿）<br>
+                退课时间：当日退课的课程容量将于次日8:00统一释放</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3><i class="fas fa-laptop"></i> 选课操作流程</h3>
+            <p>选课需通过广东财经大学教务管理系统进行，具体操作步骤如下：</p>
+            
+            <ol class="step-list">
+                <li><strong>登录系统</strong>：访问教务处网站，进入"选课中心"</li>
+                <li><strong>账号登录</strong>：使用学号和一网通办密码登录（初始密码为身份证后6位）</li>
+                <li><strong>选课入口</strong>：在快捷入口找到"选课"，点击进入选课系统</li>
+                <li><strong>选课板块</strong>：系统分为多个选课板块，根据需求选择相应板块</li>
+                <li><strong>课程选择</strong>：在课程列表中勾选所需课程，确认后提交</li>
+                <li><strong>查看课表</strong>：选课完成后在"我的课表"中查看课表安排</li>
+            </ol>
+            
+            <div class="tip-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> 注意事项</h4>
+                <p>1. 进入选课前需完成本学期课程的评教<br>
+                2. 选课期间系统可能较慢，请耐心等待<br>
+                3. 重要操作建议截图保存</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3><i class="fas fa-graduation-cap"></i> 课程板块说明</h3>
+            <p>选课系统分为四个主要板块：</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4><i class="fas fa-bookmark"></i> 专业培养方案内课程</h4>
+                    <p>包括学科基础选修课、专业选修课等必修课程</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-plus-circle"></i> 个性拓展及微专业课程</h4>
+                    <p>跨学科选修课程，满足个性发展需求</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-globe"></i> 公选课程</h4>
+                    <p>通识教育课程，包括创新创业、职业生涯设计等</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-language"></i> 外语与体育课程</h4>
+                    <p>第二外语、体育课、英语拓展课程等</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h3><i class="fas fa-trophy"></i> 抢课技巧与策略</h3>
+            <p>提高选课成功率的实用建议：</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4><i class="fas fa-network-wired"></i> 网络准备</h4>
+                    <p>使用有线网络连接，避免在宿舍使用WiFi</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-clock"></i> 时间策略</h4>
+                    <p>提前10分钟登录系统，避开高峰期（如中午12点）</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-list-ol"></i> 备选方案</h4>
+                    <p>准备2-3个备选课程，避免热门课程满员</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4><i class="fas fa-users"></i> 分工合作</h4>
+                    <p>与室友分工抢不同课程，提高成功率</p>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4><i class="fas fa-star"></i> 选课策略建议</h4>
+                <p>• 提前规划：了解专业培养方案，制定四年学习计划<br>
+                • 均衡安排：每学期课程负担要适中<br>
+                • 时间合理：避免课程时间冲突，留出休息时间<br>
+                • 难易搭配：难课和易课合理搭配，保证学习效果</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

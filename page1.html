@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东财经大学新生指南 - 入学指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 统一导航栏样式 */
+        header {
+            background: linear-gradient(135deg, #1e5799, #207cca);
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            background: white;
+            color: #1e5799;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        nav li {
+            margin: 5px 0;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: block;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* 页面内容样式 */
+        .page-header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: #1e5799;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #1e5799;
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e5799;
+            position: relative;
+        }
+        
+        .faq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin: 30px 0 50px;
+        }
+        
+        .faq-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-left: 4px solid #1e5799;
+        }
+        
+        .faq-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .faq-card h3 {
+            color: #1e5799;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-card h3 i {
+            color: #ff9800;
+        }
+        
+        .faq-card .answer {
+            color: #444;
+            line-height: 1.8;
+            padding-left: 35px;
+            position: relative;
+        }
+        
+        .faq-card .answer::before {
+            content: "A:";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+            color: #1e5799;
+        }
+        
+        .info-box {
+            background: #e1f0fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 5px solid #1e5799;
+        }
+        
+        .info-box h3 {
+            color: #1e5799;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .info-box ul {
+            padding-left: 20px;
+        }
+        
+        .info-box li {
+            margin-bottom: 10px;
+            color: #444;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav a {
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .faq-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 统一导航栏 -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">广东财经大学</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="page1.html" class="active">入学指南</a></li>
+                    <li><a href="page2.html">宿舍生活</a></li>
+                    <li><a href="page3.html">选课系统</a></li>
+                    <li><a href="page4.html">专业学习</a></li>
+                    <li><a href="page5.html">考试信息</a></li>
+                    <li><a href="page6.html">奖助学金</a></li>
+                    <li><a href="page7.html">校园服务</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page1: 入学指南 -->
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-user-graduate"></i> 2025级新生入学指南</h1>
+            <p>从报到到军训，全面了解广东财经大学新生入学流程与注意事项</p>
+        </div>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-calendar-alt"></i> 2025级新生重要时间安排</h3>
+            <ul>
+                <li>报到时间：2025年9月6-7日</li>
+                <li>入学教育：9月8-13日（共5天）</li>
+                <li>正式上课：9月16日</li>
+                <li>期末考试：第17周</li>
+                <li>军训时间：2026年1月（第18-19周）</li>
+            </ul>
+        </div>
+        
+        <h2 class="section-title">入学常见问题</h2>
+        
+        <div class="faq-container">
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 入学有开学考吗？</h3>
+                <div class="answer">没有入学考试，但部分课程会有期中考和期末考。期末考试分为随堂考试（一般为开卷）和集中考试（一般为闭卷）。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 上课时间怎么安排？</h3>
+                <div class="answer">佛山校区8:30上课，广州校区8:00上课。每节课90分钟，早上两节课，下午两点开始上课，每节课之间有20分钟换教室时间。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 英语和数学分快慢班吗？</h3>
+                <div class="answer">是的，根据高考成绩分班。第一学期结束后可申请换班。快慢班教材不同，考试范围和难度也有区别。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 广财转专业困难吗？</h3>
+                <div class="answer">有两种转专业方式：1. 人才培养模式创新实验区遴选；2. 大二专业二次选择。成绩排名专业前40%可填报有计划的专业。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 广财助学金政策是怎样的？</h3>
+                <div class="answer">包括：国家励志奖学金(5000元/年)、国家助学金(平均3300元/年)、国家助学贷款(最高12000元/年)、基层就业国家资助等。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 广财考公和考研氛围如何？</h3>
+                <div class="answer">考公氛围浓厚，是广东省考公大校。考研方面，学校在暑假会开设英语和数学考研辅导班。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 广财体育课要求？</h3>
+                <div class="answer">采用8+1学分制：8分为体育选修课(足球、篮球等)，1分为体质健康教育课程。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 教材需要购买新书吗？</h3>
+                <div class="answer">可买新书或二手书，也可向学长学姐购买。二手书更经济，但需注意版本是否匹配。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 广财有第二学位吗？</h3>
+                <div class="answer">没有第二学位，但有辅修制度。大二可申请跨专业辅修，完成学分可获得辅修证书。</div>
+            </div>
+            
+            <div class="faq-card">
+                <h3><i class="fas fa-question-circle"></i> 体测会影响评优评先吗？</h3>
+                <div class="answer">会，体测不及格不能参加当年的评优评先项目。</div>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-lightbulb"></i> 入学必备物品清单</h3>
+            <ul>
+                <li>录取通知书原件及复印件</li>
+                <li>身份证原件及复印件</li>
+                <li>高考准考证</li>
+                <li>户口本复印件</li>
+                <li>一寸免冠照片8张</li>
+                <li>党团组织关系转移材料</li>
+                <li>生活用品（床上用品、洗漱用品等）</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
